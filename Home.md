@@ -1,4 +1,2 @@
-# Welcome to the NanGangHuang.github.io wiki!
-## 123
-### 4343
-43333333ziashudhewndsd 
+# 沟通心理学
+* 团体中的沟通无意识与防御机制-见诸行动
