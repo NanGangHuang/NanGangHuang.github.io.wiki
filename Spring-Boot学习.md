@@ -288,10 +288,10 @@
          SpringApplication.run(App2.class, args);
        }
 
-     /**
-      * 注册 Servlet
-      * @return
-      */
+       /**
+        * 注册 Servlet
+        * @return
+        */
        @Bean
        public ServletRegistrationBean getServletRegistrationBean(){
 
@@ -436,3 +436,5 @@
    在 src/main/webapp `目录名称必须要 webapp`
 
    ![](https://github.com/NanGangHuang/NanGangHuang.github.io/blob/master/img/Snipaste_2019-03-04_13-45-19.png)
+
+## Spring Boot 文件上传
