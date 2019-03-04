@@ -429,8 +429,10 @@
    
 *  SpringBoot 从 classpath/static 的目录
    `注意目录名称必须是 static`
+
   ![](https://github.com/NanGangHuang/NanGangHuang.github.io/blob/master/img/Snipaste_2019-03-04_13-42-54.png)
 
 *  ServletContext 根目录下
    在 src/main/webapp `目录名称必须要 webapp`
+
    ![](https://github.com/NanGangHuang/NanGangHuang.github.io/blob/master/img/Snipaste_2019-03-04_13-45-19.png)
