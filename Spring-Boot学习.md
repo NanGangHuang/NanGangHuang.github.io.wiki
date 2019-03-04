@@ -57,3 +57,32 @@
 
   启动器存放的位置。启动器可以和 controller 位于同一个包下，或者位于 controller 的上一级
   包中，但是不能放到 controller 的平级以及子包下。
+
+## Spring Boot整合Servlet
+*  方式一
+   * 编写servler
+     ```
+     /**
+      *SpringBoot 整合 Servlet 方式一
+      *
+      *<servlet>
+      * <servlet-name>FirstServlet</servlet-name>
+      * <servlet-class>com.bjsxt.servlet.FirstServlet</servlet-class>
+      *</servlet>
+      *
+      *<servlet-mapping>
+      * <servlet-name>FirstServlet</servlet-name>
+      * <url-pattern>/first</url-pattern>
+      *</servlet-mapping>
+      *
+      */
+      @WebServlet(name="FirstServlet",urlPatterns="/first")
+      public class FirstServlet extends HttpServlet {
+        @Override
+        protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException {
+          // TODO Auto-generated method stub
+          super.doGet(req, resp);
+        }
+     }
+     ```
