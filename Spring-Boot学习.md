@@ -193,7 +193,7 @@
      */
 
      //@WebFilter(filterName="FirstFilter",urlPatterns={"*.do","*.jsp"})
-       @WebFilter(filterName="FirstFilter",urlPatterns="/first")
+     @WebFilter(filterName="FirstFilter",urlPatterns="/first")
      public class FirstFilter implements Filter {
 
        @Override
@@ -235,4 +235,85 @@
        }
 
      }
+
       ```  
+
+*  方式二 —— 通过方法完成 Filter 组件的注册
+   
+   1.1 编写 Filter
+
+     ```
+     /**
+      *
+      *SpringBoot 整合 Filter 方式二
+      *
+      */
+
+     public class SecondFilter implements Filter {
+
+       @Override
+       public void destroy() {
+         // TODO Auto-generated method stub
+       }
+
+       @Override
+       public void doFilter(ServletRequest arg0, ServletResponse arg1,FilterChain arg2)
+         throws IOException, ServletException {
+
+         System.out.println("进入 SecondFilter");
+         arg2.doFilter(arg0, arg1);
+         System.out.println("离开 SecondFilter");
+       }
+
+       @Override
+       public void init(FilterConfig arg0) throws ServletException {
+       // TODO Auto-generated method stub
+       }
+
+     }
+
+     ```
+   1.2 编写启动类
+
+     ```
+
+     /**
+      * SpringBoot 整合 Filter 方式二
+      */
+
+     @SpringBootApplication
+     public class App2 {
+
+       public static void main(String[] args) {
+         SpringApplication.run(App2.class, args);
+       }
+
+     /**
+      * 注册 Servlet
+      * @return
+      */
+       @Bean
+       public ServletRegistrationBean getServletRegistrationBean(){
+
+       ServletRegistrationBean bean = new ServletRegistrationBean(new SecondServlet());
+       bean.addUrlMappings("/second");
+       return bean;
+
+       }
+
+       /**
+       * 注册 Filter
+       */
+       @Bean
+       public FilterRegistrationBean getFilterRegistrationBean(){
+
+       FilterRegistrationBean bean = new FilterRegistrationBean(new SecondFilter());
+       //bean.addUrlPatterns(new String[]{"*.do","*.jsp"});
+       bean.addUrlPatterns("/second");
+       return bean;
+
+       }
+
+     }
+
+     ```
