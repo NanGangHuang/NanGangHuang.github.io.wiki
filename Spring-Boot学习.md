@@ -1,7 +1,7 @@
 
 ## Spring Boot初级大纲
 
-![SpringBoot初级大纲](\img\SpringBoot初级大纲.png)
+![SpringBoot初级大纲](https://github.com/NanGangHuang/NanGangHuang.github.io/blob/master/img/SpringBoot初级大纲.png)
 
 ## 利用Spring Boot搭建一个简单的项目
 
