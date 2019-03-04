@@ -60,7 +60,7 @@
 
 ## Spring Boot整合Servlet
 *  方式一
-   * 编写servler
+   1.1 编写servler
      ```
      /**
       *SpringBoot 整合 Servlet 方式一
@@ -85,4 +85,18 @@
           super.doGet(req, resp);
         }
      }
+     ```
+   1.2 编写启动类
+     ```
+     /**
+      * SpringBoot 整合 Servlet 方式一
+      *
+      */
+      @SpringBootApplication
+      @ServletComponentScan //在 springBoot 启动时会扫描@WebServlet，并将该类实例化
+      public class App {
+        public static void main(String[] args) {
+          SpringApplication.run(App.class, args);
+        }
+      }
      ```
