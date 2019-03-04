@@ -10,46 +10,57 @@
 - 注入spring启动器坐标
 
   ```
+
   <!-- springBoot的启动器 -->
   <dependency>
   <groupId>org.springframework.boot</groupId>
   <artifactId>spring-boot-starter-web</artifactId>
   </dependency>
+
   ```
 
 - 编写返回HelloWorld的Controller
 
   ```
+
   /**
   * SpringBoot HelloWorld
   * @author Administrator
   *
   */
+
   @Controller
   public class HelloWorld {
+
       @RequestMapping("/hello")
       @ResponseBody
       public Map<String, Object> showHelloWorld(){
+
           Map<String, Object> map = new HashMap<>();
           map.put("msg", "HelloWorld");
           return map;
       }
+
   }
   ```  
 
 - 编写Spring Boot的启动类
 
   ```
+
   /**
   * SpringBoot 启动类
   * @author Administrator
   *
   */
+
   @SpringBootApplication
   public class App {
+
       public static void main(String[] args) {
       	SpringApplication.run(App.class, args);
       }
+
   }
   ```
 
@@ -65,6 +76,7 @@
    1.1 编写servler
 
      ```
+
      /**
       *SpringBoot 整合 Servlet 方式一
       *
@@ -79,69 +91,86 @@
       *</servlet-mapping>
       *
       */
+
       @WebServlet(name="FirstServlet",urlPatterns="/first")
       public class FirstServlet extends HttpServlet {
+
         @Override
         protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
           // TODO Auto-generated method stub
           super.doGet(req, resp);
         }
+
      }
+
      ```
 
    1.2 编写启动类
 
      ```
+
      /**
       * SpringBoot 整合 Servlet 方式一
       *
       */
+
       @SpringBootApplication
       @ServletComponentScan //在 springBoot 启动时会扫描@WebServlet，并将该类实例化
       public class App {
+
         public static void main(String[] args) {
           SpringApplication.run(App.class, args);
         }
+
       }
+
      ```
 
 *  方式二 —— 通过方法完成 Servlet 组件的注册  
  
    1.1 编写servlet
      ```
+
      /**
       *SpringBoot 整合 Servlet 方式二
       *
       */
+
      public class SecondServlet extends HttpServlet {
+
        @Override
        protected void doGet(HttpServletRequest req, HttpServletResponse resp)
            throws ServletException, IOException {
          System.out.println("SecondServlet..........");
        }
+
      }
      ```
 
    1.2 编写启动类
      ```
+
      /**
       * SpringBoot 整合 Servlet 方式二
       *
       */
+
      @SpringBootApplication
      public class App2 {
+
        public static void main(String[] args) {
          SpringApplication.run(App2.class, args);
        }
-       **
+
        @Bean
        public ServletRegistrationBean getServletRegistrationBean(){
          ServletRegistrationBean bean = new ServletRegistrationBean(new SecondServlet());
          bean.addUrlMappings("/second");
          return bean;
        }
-       **
+       
      }
+
      ```
    
