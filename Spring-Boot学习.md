@@ -134,14 +134,14 @@
        public static void main(String[] args) {
          SpringApplication.run(App2.class, args);
        }
-       <font color='#ff0000'>
+       **
        @Bean
        public ServletRegistrationBean getServletRegistrationBean(){
          ServletRegistrationBean bean = new ServletRegistrationBean(new SecondServlet());
          bean.addUrlMappings("/second");
          return bean;
        }
-       </font>
+       **
      }
      ```
    
