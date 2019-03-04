@@ -489,3 +489,17 @@
    }
 
    ```
+
+*  设置上传文件大小的默认值
+   需要添加一个 springBoot 的配置文件
+   `application.properties`
+
+   ![](https://github.com/NanGangHuang/NanGangHuang.github.io/blob/master/img/Snipaste_2019-03-04_14-05-09.png)
+
+   设置单个上传文件的大小
+   spring.http.multipart.maxFileSize=200MB
+
+   设置一次请求上传文件的总容量
+   spring.http.multipart.maxRequestSize=200MB
+
+   **注：参数不一定是这个，看具体版本的jar包**
