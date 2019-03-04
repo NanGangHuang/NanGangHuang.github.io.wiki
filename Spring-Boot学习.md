@@ -173,4 +173,66 @@
      }
 
      ```
+
+## Spring Boot整合Filter
+
+*  方式一 —— 通过注解扫描完成 Filter 组件的注册
+
+   1.1 编写Filter
+     ```
+     /**
+     *SpringBoot 整合 Filter 方式一
+     *<filter>
+     * <filter-name>FirstFilter</filter-name>
+     * <filter-class>com.bjsxt.filter.FirstFilter</filter-class>
+     *</filter>
+     *<filter-mapping>
+     * <filter-name>FirstFilter</filter-name>
+     * <url-pattern>/first</url-pattern>
+     *</filter-mapping>
+     */
+
+     //@WebFilter(filterName="FirstFilter",urlPatterns={"*.do","*.jsp"})
+       @WebFilter(filterName="FirstFilter",urlPatterns="/first")
+     public class FirstFilter implements Filter {
+
+       @Override
+       public void destroy() {
+         // TODO Auto-generated method stub
+       }
+ 
+       @Override
+       public void doFilter(ServletRequest arg0, ServletResponse arg1,FilterChain arg2)
+          throws IOException, ServletException {
+         System.out.println("进入 Filter");
+         arg2.doFilter(arg0, arg1);
+         System.out.println("离开 Filter");
+       }
+
+       @Override
+       public void init(FilterConfig arg0) throws ServletException {
+         // TODO Auto-generated method stub
+       }
+
+     }
+
+     ```
    
+   1.2 编写启动类
+     ```
+
+     /**
+      *SpringBoot 整合 Filter 方式一
+      *
+      */
+
+     @SpringBootApplication
+     @ServletComponentScan
+     public class App {
+
+       public static void main(String[] args) {
+         SpringApplication.run(App.class, args);
+       }
+
+     }
+      ```  
