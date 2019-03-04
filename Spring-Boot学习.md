@@ -59,8 +59,11 @@
   包中，但是不能放到 controller 的平级以及子包下。
 
 ## Spring Boot整合Servlet
-*  方式一   
+
+*  方式一 —— 通过注解扫描完成 Servlet 组件的注册   
+
    1.1 编写servler
+
      ```
      /**
       *SpringBoot 整合 Servlet 方式一
@@ -86,7 +89,9 @@
         }
      }
      ```
+
    1.2 编写启动类
+
      ```
      /**
       * SpringBoot 整合 Servlet 方式一
@@ -100,3 +105,41 @@
         }
       }
      ```
+
+*  方式二 —— 通过方法完成 Servlet 组件的注册  
+ 
+   1.1 编写servlet
+     ```
+     /**
+      *SpringBoot 整合 Servlet 方式二
+      *
+      */
+     public class SecondServlet extends HttpServlet {
+       @Override
+       protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+           throws ServletException, IOException {
+         System.out.println("SecondServlet..........");
+       }
+     }
+     ```
+
+   1.2 编写启动类
+     ```
+     /**
+      * SpringBoot 整合 Servlet 方式二
+      *
+      */
+     @SpringBootApplication
+     public class App2 {
+       public static void main(String[] args) {
+         SpringApplication.run(App2.class, args);
+       }
+       @Bean
+       public ServletRegistrationBean getServletRegistrationBean(){
+         ServletRegistrationBean bean = new ServletRegistrationBean(new SecondServlet());
+         bean.addUrlMappings("/second");
+         return bean;
+       }
+     }
+     ```
+   
