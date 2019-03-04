@@ -59,7 +59,7 @@
   包中，但是不能放到 controller 的平级以及子包下。
 
 ## Spring Boot整合Servlet
-*  方式一
+*  方式一   
    1.1 编写servler
      ```
      /**
