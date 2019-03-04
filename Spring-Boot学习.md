@@ -378,14 +378,59 @@
       *
       *
       */
-public class SecondListener implements ServletContextListener {
-@Override
-public void contextDestroyed(ServletContextEvent arg0) {
-// TODO Auto-generated method stub
-}
-@Override
-public void contextInitialized(ServletContextEvent arg0) {
-System.out.println("SecondListener..init.....");
-}
-}
+     public class SecondListener implements ServletContextListener {
+
+       @Override
+       public void contextDestroyed(ServletContextEvent arg0) {
+       // TODO Auto-generated method stub
+       }
+
+       @Override
+       public void contextInitialized(ServletContextEvent arg0) {
+       System.out.println("SecondListener..init.....");
+       }
+
+     }
+
      ```
+
+   1.2 编写启动类
+
+     ```
+     /**
+      * SpringBoot 整合 Listener 方式二
+      */ 
+
+     @SpringBootApplication
+     public class App2 {
+
+       public static void main(String[] args) {
+         SpringApplication.run(App2.class, args);
+       }
+
+       /**
+       * 注册 listener
+       */
+       @Bean
+       public ServletListenerRegistrationBean<SecondListener> getServletListenerRegistrationBean(){
+
+       ServletListenerRegistrationBean<SecondListener> bean= new
+       ServletListenerRegistrationBean<SecondListener>(new SecondListener());
+
+       return bean;
+
+       }
+
+     }
+
+     ```
+
+## Spring Boot 访问静态资源
+   
+*  SpringBoot 从 classpath/static 的目录
+   `注意目录名称必须是 static`
+  
+
+*  ServletContext 根目录下
+   在 src/main/webapp `目录名称必须要 webapp`
+  
