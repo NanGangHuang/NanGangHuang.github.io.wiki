@@ -8,7 +8,15 @@
 
 **ng-init**  指令初始化 AngularJS 应用程序变量，如 ng-init="firstName='John'"。
 
-**ng-repeat**  指令会重复一个 HTML 元素,例如使用 ng-repeat 来循环数组
+**ng-repeat**  指令会重复一个 HTML 元素,例如使用 ng-repeat 来循环数组。
+
+**ng-disabled**  指令直接绑定应用程序数据到 HTML 的 disabled 属性。值为true时，按钮或输入框不可用。
+
+**ng-show**  指令隐藏或显示一个 HTML 元素。
+
+**ng-click**  指令定义了一个 AngularJS 单击事件。
+
+**ng-hide**  指令用于设置应用的一部分 不可见 
 
 ## AngularJS 表达式
 
@@ -187,7 +195,7 @@ ng-repeat 指令是通过数组来循环 HTML 代码来创建下拉列表，但 
 
 使用 ng-options 的选项的一个对象， ng-repeat 是一个字符串。
 
-   选择的值在 key-value 对的 value 中, 这是它是一个对象:
+选择的值在 key-value 对的 value 中, 这是它是一个对象:
 
    ```
 
@@ -203,10 +211,22 @@ ng-repeat 指令是通过数组来循环 HTML 代码来创建下拉列表，但 
 
    ```
 
-   <select ng-model="selectedCar" ng-options="y.brand for (x, y) in sites">
-   </select>
+   <select ng-model="selectedCar" ng-options="y.brand for (x, y) in sites"></select>
 
    ```
+
+## AngularJS API
+
+以下列出了一些通用的 API 函数：
+
+|API	|描述  |
+|------|------|
+|angular.lowercase()	|转换字符串为小写|
+|angular.uppercase()	|转换字符串为大写|
+|angular.isString()	|判断给定的对象是否为字符串，如果是返回 true。|
+|angular.isNumber()	|判断给定的对象是否为数字，如果是返回 true。|
+
+https://www.w3cschool.cn/angularjs/angularjs-api.html
 
 
 
