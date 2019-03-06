@@ -18,6 +18,8 @@
 
 **ng-hide**  指令用于设置应用的一部分 不可见 
 
+**ng-include** 指令用来来包含 HTML 内容，如：`<div ng-include="'myUsers_Form.htm'"></div>`
+
 ## AngularJS 表达式
 
 **{{expression}}**
@@ -226,7 +228,59 @@ ng-repeat 指令是通过数组来循环 HTML 代码来创建下拉列表，但 
 |angular.isString()	|判断给定的对象是否为字符串，如果是返回 true。|
 |angular.isNumber()	|判断给定的对象是否为数字，如果是返回 true。|
 
-https://www.w3cschool.cn/angularjs/angularjs-api.html
+*  实例
+
+   ```
+   <div ng-app="myApp" ng-controller="myCtrl">
+     <p>{{ x1 }}</p>
+     <p>{{ x2 }}</p>
+   </div>
+
+   <script>
+     var app = angular.module('myApp', []);
+     app.controller('myCtrl', function($scope) {
+       $scope.x1 = "JOHN";
+       $scope.x2 = angular.isNumber($scope.x1);
+     });
+   </script>
+   ```
+
+## AngularJS 动画
+
+AngularJS 提供了动画效果，可以配合 CSS 使用。
+
+AngularJS 使用动画需要引入 angular-animate.min.js 库。
+```
+<script src="http://apps.bdimg.com/libs/angular.js/1.4.6/angular-animate.min.js"></script>
+```
+还需在应用中使用模型 ngAnimate：
+```
+<body ng-app="ngAnimate">
+```
+
+如果我们应用已经设置了应用名，可以把 ngAnimate 直接添加在模型中：
+
+*  实例
+
+   ```
+   <body ng-app="myApp">
+
+     <h1>隐藏 DIV: <input type="checkbox" ng-model="myCheck"></h1>
+
+     <div ng-hide="myCheck"></div>
+
+     <script>
+       var app = angular.module('myApp', ['ngAnimate']);
+     </script>
+   ```
+
+## AngularJS 依赖注入
+
+**未完待续**
+
+## AngularJS 路由
+
+**未完待续** 
 
 
 
