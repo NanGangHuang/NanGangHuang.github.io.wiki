@@ -1,8 +1,8 @@
 ## AngularJS+Ionic实现下拉刷新和上拉加载数据
 
-*  在ion-content标签下增加<ion-refresher></ion-refresher>标签组实现下拉刷新
-   on-refresh: 指定下拉刷新执行事件
-   pulling-text: 指定下拉显示文字提示
+*  在ion-content标签下增加<ion-refresher></ion-refresher>标签组实现下拉刷新  
+   on-refresh: 指定下拉刷新执行事件  
+   pulling-text: 指定下拉显示文字提示  
    ```
 
    <ion-content >
@@ -37,8 +37,8 @@
    }
 
    ```
-*  在ion-content下增加<ion-infinite-scroll></ion-infinite-scroll>标签组实现上拉加载数据
-   on-infinite: 指定上拉执行事件
+*  在ion-content下增加<ion-infinite-scroll></ion-infinite-scroll>标签组实现上拉加载数据  
+   on-infinite: 指定上拉执行事件  
     <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="加载中..."></ion-infinite-scroll-content>
 
    ```
