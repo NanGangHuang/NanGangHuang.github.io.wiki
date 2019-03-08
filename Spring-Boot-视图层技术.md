@@ -96,8 +96,6 @@
    ```
    /**
     * SpringBoot 启动类
-    *
-    *
     */
    @SpringBootApplication
    public class App {
