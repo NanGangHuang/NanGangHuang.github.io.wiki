@@ -30,7 +30,7 @@
 
 *  编写视图
 
-   **注意：springBoot 要求模板形式的视图层技术的文件必须要放到 src/main/resources 目录下必须要一个名称为 templates **
+   **注意：springBoot 要求模板形式的视图层技术的文件必须要放到 src/main/resources 目录下必****须要一个名称为 templates**
 
    ```
    <html>
