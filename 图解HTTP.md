@@ -18,3 +18,10 @@
 
    * 链路层（又名数据链路层，网络接口层）
      用来处理连接网络的硬件部分。
+
+
+## URI与URL
+   
+   > URL(Uniform Resource Identifier,统一资源标识符)
+
+   > URI（统一资源标识符）相比，我们更熟悉 URL（Uniform Resource Locator，统一资源定位符）
