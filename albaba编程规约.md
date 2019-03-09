@@ -26,3 +26,5 @@ for (String item : list) {
 6. 【强制】小数类型为 decimal ,禁止使用 float 和 double 。
 说明: float 和 double 在存储的时候,存在精度损失的问题,很可能在值的比较时,得到不
 正确的结果。如果存储的数据范围超过 decimal 的范围,建议将数据拆成整数和小数分开存储。
+
+
