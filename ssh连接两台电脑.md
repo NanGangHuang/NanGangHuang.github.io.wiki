@@ -9,14 +9,28 @@
 
    1.登入root账户
 
-   2.编辑ssh的配置文件,命令：vim /etc/ssh/sshd_config
+   2.编辑ssh的配置文件,命令：`vim /etc/ssh/sshd_config`
 
-   3.将“PermitRootLogin without-password”改为“PermitRootLogin yes”
+   3.将“`PermitRootLogin without-password`”改为“`PermitRootLogin yes`”
 
    4.保存和退出
 
-   5.重新启动ssh服务，命令：sudo service ssh restart
+   5.重新启动ssh服务，命令：`sudo service ssh restart`
 
 ## 允许root用户无密码登录
 
-   第三步改为将“PermitEmptyPasswords no”改为“PermitEmptyPasswords yes”
+   第三步改为将“`PermitEmptyPasswords no`”改为“`PermitEmptyPasswords yes`”
+
+## linuxmint 下开启和关闭防火墙
+   
+   需要root才可以开启和关闭防火墙 
+   如果没有root,可以用sudo su命令进入root权限
+
+   防火墙状态   
+   `ufw status`
+
+   开启防火墙   
+   `ufw enable`
+
+   关闭防火墙   
+   `ufw disable`
