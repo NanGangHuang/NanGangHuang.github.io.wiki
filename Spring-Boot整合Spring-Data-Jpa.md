@@ -1,3 +1,4 @@
+## Spring Boot整合Spring Data Jpa
 
 *  修改pom文件添加坐标
    ```
@@ -88,3 +89,23 @@
    }
    ```
    
+## Repository接口的使用
+
+*  方法名称命名查询方式
+
+   ```
+   /**
+    * Repository接口的方法名称命名查询
+    */
+   public interface UsersRepositoryByName extends Repository<Users, Integer> {
+
+       //方法的命名规则必须遵循驼峰式命名规则，findBy(关键字)+属性名称(首字母大写)+查询条件(首字母大写)
+       List<Users> findByName(String name);
+
+       List<Users> findByNameAndAge(String name,Integer age);
+
+       List<Users> findByNameLike(String name);
+
+   }
+
+   ```
