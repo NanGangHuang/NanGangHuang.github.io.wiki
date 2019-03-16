@@ -26,18 +26,42 @@
    |路径|类型|作用|
    |------|------|------|
    |/etc/logrotate.d/nginx|配置文件|Nginx日志轮转，用于logrotate服务的日志切割|
-   |/etc/nginx  etc/nginx/nginx.conf   /etc/nginx/conf.d /etc/nginx/conf.d/default.conf | 目录、配置文件 |Nginx主配置文件|
-   |/etc/nginx/fastcgi_params  /etc/nginx/scgi_params /etc/nginx/uwsgi_params |配置文件|cgi配置相关，fastcgi配置|
-   |/etc/nginx/koi-utf  /etc/nginx/koi-win /etc/nginx/win-utf|配置文件|编码转换映射转化文件|
+   |/etc/nginx <br> etc/nginx/nginx.conf <br>  /etc/nginx/conf.d <br>/etc/nginx/conf.d/default.conf | 目录、配置文件 |Nginx主配置文件|
+   |/etc/nginx/fastcgi_params <br> /etc/nginx/scgi_params <br>/etc/nginx/uwsgi_params |配置文件|cgi配置相关，fastcgi配置|
+   |/etc/nginx/koi-utf <br> /etc/nginx/koi-win <br> /etc/nginx/win-utf|配置文件|编码转换映射转化文件|
    |/etc/nginx/mime.types |配置文件|设置http协议的Content-Type与扩展名对应的关系|
-   |/etc/sysconfig/nginx  /etc/sysconfig/nginx-debug  /usr/lib/systemd/system/nginx-debug.service  /usr/lib/systemd/system/nginx.service | 配置文件|用于配置出系统守护进程管理器管理方式|
-   |/usr/lib64/nginx/modules  /etc/nginx/modules |目录|Nginx模块目录|
-   |/usr/sbin/nginx  /usr/sbin/nginx-debug |命令|Nginx服务的启动管理的终端命令|
-   |/usr/share/doc/nginx-1.14.2  /usr/share/doc/nginx-1.14.2/COPYRIGHT  /usr/share/man/man8/nginx.8.gz |文件、目录|Nginx手册和帮助文件|
+   |/etc/sysconfig/nginx <br> /etc/sysconfig/nginx-debug <br> /usr/lib/systemd/system/nginx-debug.service <br> /usr/lib/systemd/system/nginx.service | 配置文件|用于配置出系统守护进程管理器管理方式|
+   |/usr/lib64/nginx/modules <br> /etc/nginx/modules |目录|Nginx模块目录|
+   |/usr/sbin/nginx <br> /usr/sbin/nginx-debug |命令|Nginx服务的启动管理的终端命令|
+   |/usr/share/doc/nginx-1.14.2 <br> /usr/share/doc/nginx-1.14.2/COPYRIGHT <br> /usr/share/man/man8/nginx.8.gz |文件、目录|Nginx手册和帮助文件|
    |/var/cache/nginx |目录|Nginx缓存目录|
    |/var/log/nginx |目录 |Nginx日志目录|
+
+
 *  编译参数
+   > nginx -V
+
+   |编译选项|作用|
+   |------|------|
+   |--prefix=/etc/nginx <br>--sbin-path=/usr/sbin/nginx <br> --modules-path=/usr/lib64/nginx/modules <br>--conf-path=/etc/nginx/nginx.conf <br> --error-log-path=/var/log/nginx/error.log <br> --http-log-path=/var/log/nginx/access.log  <br>--pid-path=/var/run/nginx.pid <br> --lock-path=/var/run/nginx.lock |安装目的目录或路径|
+   |--http-client-body-temp-path=/var/cache/nginx/client_temp <br> --http-proxy-temp-path=/var/cache/nginx/proxy_temp <br>--http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp <br>--http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp <br>--http-scgi-temp-path=/var/cache/nginx/scgi_temp |执行对应模块时，nginx所保存的临时文件|
+   |--user=nginx --group=nginx | 设定Nginx进程启动的用户和组用户|
+   | --with-cc-opt=parameters|设置额外的参数将被添加到CFLAGS变量|
+   |--with-ld-opt=parameters|设置附加的参数，链接系统库|
 
 
 
-*  Nginx
+*  Nginx默认语法配置
+
+   |user|设置nginx服务的系统使用用户|
+   |------|------|
+   |worker_processes|工作进程数|
+   |error_log|nginx的错误日志|
+   |pid|nginx服务启动时候的pid|
+
+   |events|worker_connections|每个进程允许最大连接数|
+   |------|------|------|
+   ||use|工作进程数|
+
+*  重启nginx
+   > systemctl restart nginx.service   
