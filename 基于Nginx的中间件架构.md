@@ -65,3 +65,28 @@
 
 *  重启nginx
    > systemctl restart nginx.service   
+
+## HTTP请求
+   客户端  <==============> 服务端
+   request - 包括请求行、请求头、请求数据
+   response - 包括状态行、消息报头、响应正文
+
+## Nginx日志类型
+   包括：error.log access_log
+
+## Nginx变量
+   HTTP请求变量 - arg_PARAMETER、http_HEADER、sent_http_HEADER
+
+   内置变量 - Nginx内置的
+
+   自定义变量 - 自己定义
+      
+
+
+## Nginx中linux命令  
+   修改配置文件之后，使用命令检查配置文件是否正确    
+   > nginx -t -c /etc/nginx/nginx.conf   
+   出现successful表示成功。  
+   修改配置文件之后，使用命令重新加载配置文件  
+   > nginx -s reload -c /etc/nginx/nginx.conf  
+   > ps -aux | grep nginx 
