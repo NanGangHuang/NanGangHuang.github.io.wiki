@@ -84,7 +84,8 @@
 ## Nginx模块讲解
 
 *  Nginx官方模块
-   > 安装编译参数讲解  
+   + 安装编译参数讲解 
+   
      |编译选项|作用|
      |------|------|
      | --with-http_stub_status_module |Nginx的客户端状态 |
@@ -92,21 +93,23 @@
      |--with-http_sub_module |HTTP内容替换 |
    
 
-   > http_stub_status_module 配置
-     Syntax ： stub_status
-     Default ： -
-     Context : server,location
-     具体配置default.conf配置如下选项
+   + http_stub_status_module 配置 
+
+     > Syntax ： stub_status  
+     > Default ： -  
+     > Context : server,location  
+     > 具体配置default.conf配置如下选项  
      ```
      location /mystatus {
        stub_status;
      }
      ```
-   > random_index_module
-     Syntax:random_index on | off
-     Deault:random_index off
-     Context:location
-     例如：nginx主页配置
+   + random_index_module
+
+     > Syntax:random_index on | off  
+     > Deault:random_index off  
+     > Context:location  
+     例如：nginx主页配置  
      ```
      location / {
         root   /opt/app/code;
@@ -115,20 +118,20 @@
      }
      ```
 
-   > http_sub_module
+   + http_sub_module  
     
-     Syntax:sub_filter string replacement  
-     Default : -  
-     Context:http,server,location  
-     ---  
-     Syntax:sub_filter_last_modified on | off
-     Default:sub_filter_last_modified off
-     Context:http,server,location
-     注：判断服务端的内容是否有更新
-     ---
-     Syntax:sub_filter_once on | off;
-     Default:sub_filter_once on;
-     Context:http,server,location
+     > Syntax:sub_filter string replacement    
+     > Default : -    
+     > Context:http,server,location    
+     
+     > Syntax:sub_filter_last_modified on | off  
+     > Default:sub_filter_last_modified off  
+     > Context:http,server,location  
+     注：判断服务端的内容是否有更新  
+     
+     > Syntax:sub_filter_once on | off;  
+     > Default:sub_filter_once on;  
+     > Context:http,server,location  
       
 
 *  第三方模块
