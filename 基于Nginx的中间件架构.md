@@ -67,9 +67,9 @@
    > systemctl restart nginx.service   
 
 ## HTTP请求
-   客户端  <==============> 服务端
-   request - 包括请求行、请求头、请求数据
-   response - 包括状态行、消息报头、响应正文
+   客户端  <==============> 服务端  
+   request - 包括请求行、请求头、请求数据  
+   response - 包括状态行、消息报头、响应正文  
 
 ## Nginx日志类型
    包括：error.log access_log
@@ -81,7 +81,50 @@
 
    自定义变量 - 自己定义
       
+## Nginx模块讲解
 
+*  Nginx官方模块
+   + 安装编译参数讲解
+     |编译选项|作用|
+     |------|------|
+     |--with-http_stub_status_module|Nginx的客户端状态|
+     | --with-http_random_index_module|目录中选择一个随机主页|
+     |--with-http_sub_module|HTTP内容替换|
+   
+
+   + http_stub_status_module 配置
+     Syntax ： stub_status
+     Default ： -
+     Context : server,location
+     具体配置default.conf配置如下选项
+     ```
+     location /mystatus {
+       stub_status;
+     }
+     ```
+   + random_index_module
+     Syntax:random_index on | off
+     Deault:random_index off
+     Context:location
+     例如：nginx主页配置
+     ```
+     location / {
+        root   /opt/app/code;
+        random_index on;
+        #index  index.html index.htm;
+     }
+     ```
+
+   + http_sub_module
+     ===============
+     Syntax:sub_filter string replacement
+     Default : -
+     Context:http,server,location
+     ===============
+     
+      
+
+*  第三方模块
 
 ## Nginx中linux命令  
    修改配置文件之后，使用命令检查配置文件是否正确    
