@@ -40,6 +40,7 @@
 ## 基本参数使用
 
 *  安装目录
+
    > rpm -ql nginx  
 
    |路径|类型|作用|
@@ -58,6 +59,7 @@
 
 
 *  编译参数
+
    > nginx -V
 
    |编译选项|作用|
@@ -83,17 +85,21 @@
    ||use|工作进程数|
 
 *  重启nginx
+
    > systemctl restart nginx.service   
 
 ## HTTP请求
+
    客户端  <==============> 服务端  
    request - 包括请求行、请求头、请求数据  
    response - 包括状态行、消息报头、响应正文  
 
 ## Nginx日志类型
+
    包括：error.log access_log
 
 ## Nginx变量
+
    HTTP请求变量 - arg_PARAMETER、http_HEADER、sent_http_HEADER
 
    内置变量 - Nginx内置的
@@ -103,6 +109,7 @@
 ## Nginx模块讲解
 
 *  Nginx官方模块
+
    + 安装编译参数讲解 
    
      |编译选项|作用|
@@ -116,8 +123,10 @@
 
      > Syntax ： stub_status  
      > Default ： -  
-     > Context : server,location  
-     > 具体配置default.conf配置如下选项  
+     > Context : server,location 
+ 
+     具体配置default.conf配置如下选项  
+
      ```
      location /mystatus {
        stub_status;
@@ -128,7 +137,9 @@
      > Syntax:random_index on | off  
      > Deault:random_index off  
      > Context:location  
+
      例如：nginx主页配置  
+
      ```
      location / {
         root   /opt/app/code;
@@ -156,9 +167,13 @@
 *  第三方模块
 
 ## Nginx中linux命令  
-   修改配置文件之后，使用命令检查配置文件是否正确    
-   > nginx -t -c /etc/nginx/nginx.conf   
+
+   修改配置文件之后，使用命令检查配置文件是否正确 
+   
+   > nginx -t -c /etc/nginx/nginx.conf  
+ 
    出现successful表示成功。  
    修改配置文件之后，使用命令重新加载配置文件  
+
    > nginx -s reload -c /etc/nginx/nginx.conf  
    > ps -aux | grep nginx 
