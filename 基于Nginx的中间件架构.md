@@ -33,6 +33,22 @@
   
    > 在浏览器输入本机IP地址，出现nginx默认页面
 
+## 编译安装nginx
+
+*  官网上下载源码包
+
+*  使用命令解压源码包，如：
+   
+   > tar -zxvf nginx-1.0.14.tar.gz
+
+*  编译安装nginx
+   
+   进入目录nginx-1.0.14，执行以下命令
+   > ./configure
+   > make
+   > make install
+
+
 
 ## Nginx简述
    Nginx是一个开源且高性能、可靠的HTTP中间件、代理服务  
