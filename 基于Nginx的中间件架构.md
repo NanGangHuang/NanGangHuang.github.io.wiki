@@ -15,6 +15,25 @@
 *  一次初始化
    > cd /opt;mkdir app download logs work backup
 
+## yum安装nginx
+ 
+*  添加nginx到yum源
+   
+   > sudo rpm -Uvh http://nginx.org/packages/centos/7/noarch/RPMS/nginx-release-centos-7-0.el7.ngx.noarch.rpm
+
+*  安装nginx
+  
+   > sudo yum install -y nginx
+
+*  启动nginx
+
+   > sudo systemctl start nginx.service
+
+*  验证nginx是否启动成功
+  
+   > 在浏览器输入本机IP地址，出现nginx默认页面
+
+
 ## Nginx简述
    Nginx是一个开源且高性能、可靠的HTTP中间件、代理服务  
 
