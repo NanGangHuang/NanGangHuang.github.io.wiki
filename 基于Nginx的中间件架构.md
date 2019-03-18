@@ -44,9 +44,9 @@
 *  编译安装nginx
    
    进入目录nginx-1.0.14，执行以下命令
-   > ./configure
-   > make
-   > make install
+   > ./configure  
+   > make  
+   > make install  
 
 
 
