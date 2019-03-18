@@ -178,9 +178,84 @@
      > Syntax:sub_filter_once on | off;  
      > Default:sub_filter_once on;  
      > Context:http,server,location  
-      
+     
+     ```py
+      location / {
+        root   /opt/app/code;
+        index  submodel.html;
+        sub_filter 'www.imook.com' '<a>imooc</a>';
+        sub_filter_once off;
+        # 强制更新所有
+     }
+
+     ```
+*  Nginx的请求限制
+
+   连接频率限制 --- `limit_conn_module`
+   请求频率限制 --- `limit_conn_module`
+
+   + limit_conn_module 连接限制
+     
+     > Syntax: limit_conn_zone key zone=name:size;
+     > Default: ---
+     > Context:http
+     
+     > Syntax: limit_conn zone number;
+     > Default: ---
+     > Context:http,server,location
+
+   + limit_conn_module 请求限制
+
+     > Syntax: limit_req_zone key zone=name:size rate=rate;
+     > Default: ---
+     > Context:http
+
+     > Syntax: limit_req zone=name [burst=number][nodelay];
+     > Default: ---
+     > Context:http,server,location
+     
+     ```py
+     #http模块下
+     limit_conn_zone $binary_remote_addr zone=conn_zone:1m;
+     limit_req_zone $binary_remote_addr zone=req_zone:1m rate=1r/s;
+     
+     #service模块下
+     location / {
+        root   /opt/app/code;
+        limit_conn conn_zone 1;
+        #limit_req zone=req_zone burst=3 nodelay;
+        #limit_req zone=req_zone burst=3;
+        #limit_req zone=req_zone;
+
+        index  submodel.html;
+     }
+
+     ```
+
+   + 压力测试工具ab(需要安装httpd工具)
+     
+     ```py
+     # 40为连接数量
+     # 20为请求数量
+     ab -n 40 -c 20 http://192.168.0.102/submodel.html
+     ```
+*  Nginx的访问控制
+
+   基于IP的访问控制 --- http_access_module
+   基于用户的信任登陆 --- http_auth_basic_module
+
+   + http_access_module
+     
+     > Syntax: allow address | CIDR |unix: | all;
+     > Default: ---
+     > Context:http,server,location,limit_except
+
+     > Syntax: deny address | CIDR | unix:| all;
+     > Default: ---
+     > Context:http,server,location,limit_except    
 
 *  第三方模块
+
 
 ## Nginx中linux命令  
 
