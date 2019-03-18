@@ -3,10 +3,10 @@
 *  [Spring Boot 视图层技术](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Spring-Boot-视图层技术)
 *  [Spring Boot整合Spring Data Jpa](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Spring-Boot整合Spring-Data-Jpa)
 
-## nginx
+## Nginx
 *  [基于Nginx的中间件架构](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构)
 
-## linux 
+## Linux 
 *  [ssh连接两台电脑](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/ssh连接两台电脑)
 *  [用户身份与用户权限](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/用户身份与用户权限)
 
