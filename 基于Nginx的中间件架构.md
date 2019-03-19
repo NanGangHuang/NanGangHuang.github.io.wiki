@@ -297,6 +297,17 @@
 
      ```
 
+   + http_auth_basic_module 局限性
+     
+     > 用户信息依赖文件方式
+
+     > 操作管理机械，效率低下
+
+     解决方案
+       ```py
+       # Nginx结合LUA实现高效验证
+       # Nginx和LDPA打通，利用ngnx-auth-ldap模块
+       ```
 
 
 *  第三方模块
