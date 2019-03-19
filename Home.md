@@ -4,7 +4,7 @@
 *  [Spring Boot整合Spring Data Jpa](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Spring-Boot整合Spring-Data-Jpa)
 
 ## Nginx
-*  [基于Nginx的中间件架构](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构)
+*  [基于Nginx的中间件架构基础篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构基础篇)
 
 ## Linux 
 *  [ssh连接两台电脑](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/ssh连接两台电脑)
