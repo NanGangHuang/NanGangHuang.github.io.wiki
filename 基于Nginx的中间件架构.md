@@ -254,6 +254,51 @@
      > Default: ---  
      > Context:http,server,location,limit_except      
 
+       ```py
+       # location ~  ^/admin.html {
+       #   root   /opt/app/code;
+       #   deny 192.168.50.135;
+       #   allow all;
+       #   index  admin.html;
+       # }
+
+       location ~  ^/admin.html {
+          root   /opt/app/code;
+          allow  192.168.50.135;
+          deny all;
+          index  admin.html;
+       }
+    
+       ```
+   + http_auth_basic_module
+     
+     > Syntax: auth_basic string | off;
+     > Default: auth_basic off;
+     > Context: http,server,location,limit_except
+
+     > Syntax: auth_basic_user_file file;
+     > Default: ---
+     > Context: http,server,location,limit_except;
+    
+     ```py
+     # 安装工具httpd
+     # 使用 yum install httpd-tools -y 命令安装httpd工具
+     # 在/etc/nginx目录下使用命令 htpasswd -c ./auth_conf jeson 生成登录验证的用户名和密码，用户名为 jeson 
+     # 在conf.d目录下的配置文件添加如下location
+
+     location ~  ^/admin.html {
+        root   /opt/app/code;
+        auth_basic "Auth access test! input your password!";
+        auth_basic_user_file /etc/nginx/auth_conf;
+        index  admin.html;
+     }
+     
+     # 访问admin.html页面时将出现登录验证
+
+     ```
+
+
+
 *  第三方模块
 
 
