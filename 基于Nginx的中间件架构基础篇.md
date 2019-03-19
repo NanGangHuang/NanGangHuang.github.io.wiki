@@ -137,9 +137,9 @@
 
    + http_stub_status_module 配置 
 
-     > Syntax ： stub_status  
-     > Default ： -  
-     > Context : server,location 
+     `Syntax ： stub_status ` 
+     ` Default ： -  `
+     ` Context : server,location `
  
      具体配置default.conf配置如下选项  
 
