@@ -191,8 +191,8 @@
      ```
 *  Nginx的请求限制
 
-   连接频率限制 --- `limit_conn_module`
-   请求频率限制 --- `limit_conn_module`
+   连接频率限制 --- `limit_conn_module`  
+   请求频率限制 --- `limit_conn_module`  
 
    + limit_conn_module 连接限制
      
@@ -241,8 +241,8 @@
      ```
 *  Nginx的访问控制
 
-   基于IP的访问控制 --- http_access_module
-   基于用户的信任登陆 --- http_auth_basic_module
+   基于IP的访问控制 --- `http_access_module`  
+   基于用户的信任登陆 --- `http_auth_basic_module`  
 
    + http_access_module
      
