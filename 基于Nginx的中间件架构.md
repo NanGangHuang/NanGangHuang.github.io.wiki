@@ -196,23 +196,23 @@
 
    + limit_conn_module 连接限制
      
-     > Syntax: limit_conn_zone key zone=name:size;
-     > Default: ---
-     > Context:http
+     > Syntax: limit_conn_zone key zone=name:size;  
+     > Default: ---  
+     > Context:http  
      
-     > Syntax: limit_conn zone number;
-     > Default: ---
-     > Context:http,server,location
+     > Syntax: limit_conn zone number;  
+     > Default: ---  
+     > Context:http,server,location  
 
    + limit_conn_module 请求限制
 
-     > Syntax: limit_req_zone key zone=name:size rate=rate;
-     > Default: ---
-     > Context:http
+     > Syntax: limit_req_zone key zone=name:size rate=rate;  
+     > Default: ---  
+     > Context:http  
 
-     > Syntax: limit_req zone=name [burst=number][nodelay];
-     > Default: ---
-     > Context:http,server,location
+     > Syntax: limit_req zone=name [burst=number][nodelay];  
+     > Default: ---  
+     > Context:http,server,location  
      
      ```py
      #http模块下
@@ -246,13 +246,13 @@
 
    + http_access_module
      
-     > Syntax: allow address | CIDR |unix: | all;
-     > Default: ---
-     > Context:http,server,location,limit_except
+     > Syntax: allow address | CIDR |unix: | all;  
+     > Default: ---  
+     > Context:http,server,location,limit_except  
 
-     > Syntax: deny address | CIDR | unix:| all;
-     > Default: ---
-     > Context:http,server,location,limit_except    
+     > Syntax: deny address | CIDR | unix:| all;  
+     > Default: ---  
+     > Context:http,server,location,limit_except      
 
 *  第三方模块
 
