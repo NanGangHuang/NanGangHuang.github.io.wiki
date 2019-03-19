@@ -268,3 +268,7 @@
 
    > nginx -s reload -c /etc/nginx/nginx.conf  
    > ps -aux | grep nginx 
+
+## 通过IP138来查询ip地址
+   
+   > www.ip138.com
