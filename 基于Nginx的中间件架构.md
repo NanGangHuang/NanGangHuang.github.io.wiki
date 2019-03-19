@@ -143,7 +143,7 @@
  
      具体配置default.conf配置如下选项  
 
-     ```
+     ```py
      location /mystatus {
        stub_status;
      }
@@ -156,7 +156,7 @@
 
      例如：nginx主页配置  
 
-     ```
+     ```py
      location / {
         root   /opt/app/code;
         random_index on;
