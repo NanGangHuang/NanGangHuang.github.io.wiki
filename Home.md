@@ -21,7 +21,7 @@
 *  [idea,svn的安装与使用](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/idea,svn的安装与使用)
 
 ## 编程规约
-*  [阿里巴巴编程规约](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/alba编程规约)
+*  [阿里巴巴编程规约](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/albaba编程规约)
 
 ## 心理学
 *  [沟通交流中的常见的心理与行为问题解析](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/沟通交流中的常见的心理与行为问题解析)
