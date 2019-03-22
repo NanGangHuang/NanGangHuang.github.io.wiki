@@ -54,3 +54,39 @@
 
    作用：压缩数据
 
+*  扩展Nginx压缩模块
+   
+   `http_gzip_static_module` - 预读gzip功能
+   `http_gunzip_module` - 应用支持gunzip的压缩方式
+
+*  实战配置
+
+   ```py
+
+   #请求路径以这些后缀结束
+   location ~ .*\.(jpg|gif|png)$ {
+        #gizp on;
+        #gizp_http_version 1.1;
+        #gizp_comp_level 2;
+        #gizp_types text/plain application/javascript application/x-javascript text/css application/xml text/javascript 
+    application/x-httpd-php image/jpeg image/gif image/png;
+        root /opt/app/code/images;
+    }
+    
+    location ~ .*\.(txt|xml)$ {
+        #gizp on;
+        #gizp_http_version 1.1;
+        #gizp_comp_level 1;
+        #gizp_types text/plain application/javascript application/x-javascript text/css application/xml text/javascript 
+     application/x-httpd-php image/jpeg image/gif image/png;
+
+     }
+     
+     #目录以download开头
+     location ~ ^/download {
+        gzip_static on;
+        tcp_nopush on;
+        root /opt/app/code;
+     }
+
+   ```
