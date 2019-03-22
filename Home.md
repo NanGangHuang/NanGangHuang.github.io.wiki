@@ -5,6 +5,7 @@
 
 ## Nginx
 *  [基于Nginx的中间件架构基础篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构基础篇)
+*  [基于Nginx的中间件架构场景实践篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构场景实践篇)  
 
 ## Linux 
 *  [ssh连接两台电脑](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/ssh连接两台电脑)
