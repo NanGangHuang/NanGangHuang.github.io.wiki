@@ -261,6 +261,6 @@
    `http://www.example.com/picture.jpg`
 
    图片爬取代码
-   ![1](https://nanganghuang.github.io/image/Snipaste_2019-03-24_20-30-52.png)
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-03-24_20-30-52.png)
 
    
