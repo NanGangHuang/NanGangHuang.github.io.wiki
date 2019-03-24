@@ -42,5 +42,14 @@
    ['py1']
    >>> type(tag.attrs)
    <class 'dict'>
-  
+   
+   >>> soup.a
+   <a class="py1" href="http://www.icourse163.org/course/BIT-268001" id="link1">Basic 
+   Python</a>
+   >>> soup.a.string
+   'Basic Python'
+   >>> soup.p
+   <p class="title"><b>The demo python introduces several python courses.</b></p>
+   >>> soup.p.string
+   'The demo python introduces several python courses.'
    ```
