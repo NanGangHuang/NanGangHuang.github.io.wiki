@@ -220,7 +220,47 @@
    
    ![](https://nanganghuang.github.io/image/Snipaste_2019-03-24_17-38-54.png)
 
-*  
+*  Robots协议
    
+   `Robots Exclusion Standard` 网络爬虫排除标准
+   
+   作用：网站告知网络爬虫哪些页面可以爬取，哪些页面不行
+
+   形式：在网站根目录下的robots.txt文件
+
+   案例：京东的Robots协议 `https://www.jd.com/robots.txt`
+   
+   ```txt
+   User-agent: * 
+   Disallow: /?* 
+   Disallow: /pop/*.html 
+   Disallow: /pinpai/*.html?* 
+   User-agent: EtaoSpider 
+   Disallow: / 
+   User-agent: HuihuiSpider 
+   Disallow: / 
+   User-agent: GwdangSpider 
+   Disallow: / 
+   User-agent: WochachaSpider 
+   Disallow: /
+   ```
+
+*  Robots协议的使用
+
+   网络爬虫：自动或人工识别robots.txt,再进行内容爬取。
+
+   约束性：Robots协议是建议但非约束性，网络爬虫可以不遵守，但存在法律风险 
+
+*  百度搜索全代码
+   
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-03-24_20-16-16.png)
+
+*  网络图片的爬取
+
+   网络图片链接的格式
+   `http://www.example.com/picture.jpg`
+
+   图片爬取代码
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-03-24_20-30-52.png)
 
    
