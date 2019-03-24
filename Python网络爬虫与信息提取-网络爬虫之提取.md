@@ -53,3 +53,8 @@
    >>> soup.p.string
    'The demo python introduces several python courses.'
    ```
+
+*  标签树的下行遍历
+
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-03-24_22-10-16.png)
+    
