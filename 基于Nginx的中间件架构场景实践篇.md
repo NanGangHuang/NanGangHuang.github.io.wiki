@@ -134,6 +134,8 @@
    Syntax: add_header name value [always];
    Default: ---
    Context:http,server,location,if in location
+
+   # Access-Control-Allow-Origin 打开跨站访问
    ```
    
    ```py
@@ -171,4 +173,27 @@
    </html>
    ```
 
+## 防盗链 
+   
+   目的：防止资源被盗用
 
+*  基于http_refer防盗链配置模块
+   
+   ```py
+   Syntax: valid_referers none | blocked | server_names | string ...;
+   Default: ---
+   Context: server,location
+   ```
+
+   ```py
+   location ~ .*\.(jpg|gif|png)$ {
+        valid_referers none blocked 116.62.103.228 ~/google\./;
+        if($invalid_referer){
+           return 403;
+        }
+        root /opt/app/code/images;
+    }
+   ```
+
+
+   
