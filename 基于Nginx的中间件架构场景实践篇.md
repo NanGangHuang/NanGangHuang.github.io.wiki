@@ -233,3 +233,58 @@
    ```
    扩展：`proxy_buffer_size`,`proxy_buffers`,`proxy_busy_buffers_size`
    
+*  其他配置语法 - 跳转重定向
+
+   ```py
+   Syntax: proxy_redirect default;
+   proxy_redirect off;proxy_redirect redirect replacement;
+   Default:proxy_redirect default;
+   Context:http,server,location
+   ```
+
+*  其他配置语法 - 头信息
+   
+   ```py
+   Syntax:proxy_set_header field value;
+   Default:proxy_set_header Host $proxy_host;
+           proxy_set_header Connection close;
+   Context:http,server,location
+   ```
+
+   扩展：`proxy_hide_header`,'proxy_set_body'
+
+*  其他配置语法 - 超时
+   
+   ```py
+   Syntax:proxy_connect_timeout time;
+   Default:proxy_connect_timeout 60s;
+   Context:http,server,location   
+   ```
+   
+   扩展：`proxy_read_timeout`,`proxy_send_timeout`
+
+*  案例
+
+   ```py
+   location / {
+       proxy_pass http://127.0.0.1:8080;
+       proxy_redirect default;
+       
+       proxy_set_header Host $http_host;
+       proxy_set_header X-Real-IP $remote_addr;
+      
+       proxy_connect_timeout 30;
+       proxy_send_timeout 60;
+       proxy_read_timeout 60;
+       
+       proxy_buffer_size 32k;
+       proxy_buffering on;
+       proxy_buffers 4 128k;
+       proxy_busy_buffers_size 256k;
+       proxy_max_temp_file_size 256k;
+   }
+
+   ```
+
+## Nginx负载均衡
+   
