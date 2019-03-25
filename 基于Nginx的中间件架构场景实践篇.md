@@ -103,4 +103,5 @@
    |Last-Modified头信息校验|Last-Modified|
 
    如图：
+
    ![](https://nanganghuang.github.io/image/2019-03-25.png)
