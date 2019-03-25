@@ -105,3 +105,14 @@
    如图：
 
    ![](https://nanganghuang.github.io/image/2019-03-25.png)
+
+*  配置语法 - expires
+   
+   添加Cache-Control,Expires头
+
+   ```py
+   Syntax: expires [modified] time;
+           expires epoch | max | off;
+   Default: expires off;
+   Context: http,server,location,if in location
+   ```
