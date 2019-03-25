@@ -223,4 +223,13 @@
        proxy_pass http://127.0.0.1:8080;
    }
    ```
+
+*  其他配置语法 - 缓冲区
+
+   ```py
+   Syntax: proxy_buffering on | off;
+   Default: proxy_buffering on;
+   Context: http,server,location
+   ```
+   扩展：`proxy_buffer_size`,`proxy_buffers`,`proxy_busy_buffers_size`
    
