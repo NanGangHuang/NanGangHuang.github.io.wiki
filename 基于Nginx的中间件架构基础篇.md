@@ -272,13 +272,13 @@
        ```
    + http_auth_basic_module
      
-     > Syntax: auth_basic string | off;
-     > Default: auth_basic off;
-     > Context: http,server,location,limit_except
+     > Syntax: auth_basic string | off;  
+     > Default: auth_basic off;  
+     > Context: http,server,location,limit_except  
 
-     > Syntax: auth_basic_user_file file;
-     > Default: ---
-     > Context: http,server,location,limit_except;
+     > Syntax: auth_basic_user_file file;  
+     > Default: ---  
+     > Context: http,server,location,limit_except;  
     
      ```py
      # 安装工具httpd
