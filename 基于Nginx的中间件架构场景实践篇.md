@@ -287,4 +287,12 @@
    ```
 
 ## Nginx负载均衡
+
+*  配置语法
    
+   ```py
+   Syntax: upstream name {...}
+   Default: ---
+   Context:http
+   ```
+
