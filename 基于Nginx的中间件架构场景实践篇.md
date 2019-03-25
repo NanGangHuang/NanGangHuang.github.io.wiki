@@ -204,5 +204,14 @@
    正向代理代理的对象是客户端
    反向代理代理的对象是服务端
        
+*  配置语法
 
+   ```py
+   Syntax: proxy_pass URL;
+   Default: ---
+   Context:location,if in location,limit_except
+
+   #http://localhost:8000/uri
+   #https://192.168.1.1:8000/uri
+   ```
    
