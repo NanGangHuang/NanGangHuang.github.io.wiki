@@ -116,3 +116,23 @@
    Default: expires off;
    Context: http,server,location,if in location
    ```
+   
+   ```py
+   # 示例
+   location ~ .*\.(htm|html)$ {
+        expires 24h; # 缓存24小时之后过期
+        root /opt/app/code;
+     }
+   ```
+   
+
+## Nginx跨域访问
+ 
+*  Nginx如何允许跨域访问
+
+   ```py
+   Syntax: add_header name value [always];
+   Default: ---
+   Context:http,server,location,if in location
+   ```
+
