@@ -214,4 +214,13 @@
    #http://localhost:8000/uri
    #https://192.168.1.1:8000/uri
    ```
+
+   ```py
+   # 监听80端口，反向代理到8080端口
+   listen 80;   
+
+   location ~ /test_proxy.htmls {
+       proxy_pass http://127.0.0.1:8080;
+   }
+   ```
    
