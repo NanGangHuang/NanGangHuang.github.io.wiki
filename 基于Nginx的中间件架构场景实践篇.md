@@ -139,10 +139,36 @@
    ```py
    # 示例
    location ~ .*\.(htm|html)$ {
-        # add_header Access-Control-Allow-Origin http://www.jesonc.com
+        # add_header Access-Control-Allow-Origin http://www.jesonc.com # 跨域访问
         # add_header Access-Control-Allow-Methods GET,POST,PUT,DELETE,OPTIONS;
         root /opt/app/code;
      }
+   ```
+
+   ```html
+   <!-- 该页面会产生跨域访问，通过ajax访问http://jeson.imoocc.com/1.htm -->
+   <html>
+       <meta charset="utf-8">
+       <title>测试ajax和跨域访问</title>
+       <script src="http://libs.baidu.com/jquery/2.1.4/jquery.min.js"></script>
+    </head>
+    <script type="text/javascript">
+      $(document).ready(function(){
+          $.ajax({
+             type:"GET",
+             url:"http://jeson.imoocc.com/1.html",
+             success: function(data){
+                alert("sucess!!!");
+             },
+             error: function(){
+                 alert("fail!!!,请刷新再试");  
+             }
+          });
+       });
+      <body style="background-color:red;">
+        <h1>测试跨域访问</h1>
+      </body>
+   </html>
    ```
 
 
