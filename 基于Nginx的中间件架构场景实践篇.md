@@ -135,4 +135,14 @@
    Default: ---
    Context:http,server,location,if in location
    ```
+   
+   ```py
+   # 示例
+   location ~ .*\.(htm|html)$ {
+        # add_header Access-Control-Allow-Origin http://www.jesonc.com
+        # add_header Access-Control-Allow-Methods GET,POST,PUT,DELETE,OPTIONS;
+        root /opt/app/code;
+     }
+   ```
+
 
