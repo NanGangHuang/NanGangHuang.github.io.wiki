@@ -299,9 +299,14 @@
    ```py
    # http下简单配置负载均衡项
    upstream imooc {
-      server 192.169.50.135:8001;
-      server 192.168.50.135:8002;
-      server 192.168.50.135:8003;
+      server 192.169.50.135:8001 down;
+      server 192.168.50.135:8002 backup;
+      server 192.168.50.135:8003 max_fails=1 fail_timeout=10s;
+
+   # 把8003这个端口请求dport掉linux命令
+   # iptables -I INPUT -p tcp --dport 8003 -j DROP
+   # 清理iptanles规则
+   # iptables -F
    }
 
    # location下配置
@@ -333,5 +338,13 @@
    |fail_timeout|经过max_fails失败后，服务暂停的时间|
    |max_conns|限制最大的接收的连接数|
       
-   
+*  nginx调度算法
+
+   |轮询|按时间顺序逐一分配到不同的后端服务器|
+   |------|------|
+   |加权轮询|weight值越大，分配到的访问几率越高|
+   |ip_push|每个请求按访问IP的hash结果分配，这样来自同一个IP的固定访问一个后端服务器|
+   |url_hash|按照访问的URL的hash结果来分配请求，是每个URL定向到同一个后端服务器|
+   |least_conn|最小链接数，那个机器连接数就少分发|
+   |hash关键数值|hash自定义的key|
    
