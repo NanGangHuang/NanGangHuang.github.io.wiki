@@ -296,3 +296,42 @@
    Context:http
    ```
 
+   ```py
+   # http下简单配置负载均衡项
+   upstream imooc {
+      server 192.169.50.135:8001;
+      server 192.168.50.135:8002;
+      server 192.168.50.135:8003;
+   }
+
+   # location下配置
+   location / {
+       proxy_pass http://imooc;
+       include proxy_params;
+   }
+   ```
+
+*  upstream举例
+
+   ```py
+   upstream backend {
+       server backend1.example.com   weigth=5;
+       server backend2.example.com:8080;
+       server unix:/tmp/backend3;
+ 
+       server backup1.example.com:8080 backup;
+       server backup2.example.com:8080 backup;
+   }
+   ```
+
+*  后端服务器在负载均衡调度中的状态
+
+   |down|当前的server暂时不参与负载均衡|
+   |------|------|
+   |backup|预留的备份服务器|
+   |max_fails|允许请求失败的次数|
+   |fail_timeout|经过max_fails失败后，服务暂停的时间|
+   |max_conns|限制最大的接收的连接数|
+      
+   
+   
