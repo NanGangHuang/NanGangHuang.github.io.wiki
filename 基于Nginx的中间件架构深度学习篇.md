@@ -4,7 +4,65 @@
 
 ## Nginx的rewrite规则
 
+
    实现url重写以及重定向
+
+*  配置语法
+   
+   ```py
+   Syntax: rewrite regex replacement [flag];
+   Default: ---
+   Context:server,location,if
+
+   # rewrite ^(.*)$ /pages/mantain.html break;
+   ```
+
+*  正则表达式
+ 
+   |.|匹配除换行符以外的任意字符|
+   |------|------|
+   |?|重复0次或1次|
+   |+|重复1次或更多次|
+   |*|最少链接数，那个机器连接数少就分发|
+   |/d|匹配数字|
+   |^|匹配字符串的开始|
+   |$|匹配字符串的结尾|
+   |{n}|重复n次|
+   |{n,}|重复n次或者更多次|
+   |[c]|匹配单个字符|
+   |[a-z]|匹配a-z小写字母的任意一个|
+   |\|转义字符|
+   |()|用于匹配括号之间的内容，通过$1,$2调用|
+   
+*  flag
+
+   |last|停止rewrite检测|
+   |------|------|
+   |break|停止rewrite检测|
+   |redirect|返回302临时重定向，地址栏会显示跳转后的地址|
+   |permanent|返回301永久重定向，地址栏会显示跳转后的地址|   
+
+   ```py
+   # 案例 
+   root /opt/app/code
+   location ~ ^/break {
+       rewrite ^/break /test/ break;
+   }   
+
+   location ~ ^/last {
+       rewrite ^/last /test/ last;
+   }
+
+   location /test/ {
+       default_type application/json;
+       return 200 '{"status":"success"}';
+   }
+
+   ```
+
+*  Rewrite规则优先级
+
+   执行server块的rewrite指令
 
 
 
