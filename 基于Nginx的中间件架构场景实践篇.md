@@ -415,15 +415,57 @@
       server 192.168.50.135:8002 backup;
       server 192.168.50.135:8003 max_fails=1 fail_timeout=10s;
    }
-
+   
    proxy_cache_path /opt/app/cache levels=1:2 keys_zone=imooc_cache:10m max_size=10g 
                     inactive=60m use_tmp_path=off;
-   
+
+   # server下
+   if($request_uri ~ ^/(url3|login|register|password\/reset)){
+      set $cookie_nocache 1;
+   }
+
    location / {
        proxy_cache imooc_cache;
        proxy_pass http://imooc;
        proxy_cache_valid 200 304 12h;
-       
+       proxy_cache_valid any 10m;
+       proxy_cache_key $host$uri$is_args$args;
 
+       #让页面不缓存
+       proxy_no_cache $cookie_nocache $arg_nocache $arg_comment;
+       proxy_no_cache $http_pragma $http_authorization;
+       add_header Nginx-Cache "$upstream_cache_status";
+
+      proxy_next_upstream error timeout invalid_header http_500 http_502 http_503 
+                            http_504;
+       include proxy_params;
    }
-   
+    
+   ```
+
+*  如何清理指定缓存？
+    
+   方式一、rm -rf 缓存目录内容
+   方式二、第三方扩展模块ngx_cache_purge
+
+*  如何让部分页面不缓存？
+ 
+   ```py
+   Syntax: proxy_no_cache string ...,
+   Default: ---
+   Context:http,server,location
+   ```
+
+*  大文件分片请求
+
+   ```py
+   Syntax: slice size;
+   Default: slice 0;
+   Context:http,server,location
+   ```
+
+   优势：
+   每个子请求收到的数据会形成一个独立文件，一个请求断了，其他请求不受影响。
+
+   缺点：
+   当文件很大或者slice很小的时候，可能会导致文件描述符耗尽等情况
