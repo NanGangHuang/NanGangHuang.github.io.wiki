@@ -62,16 +62,16 @@
 
 *  Rewrite规则优先级
 
-   执行server块的rewrite指令
-   执行location匹配
-   执行选定的location中的rewrite
+   执行server块的rewrite指令  
+   执行location匹配  
+   执行选定的location中的rewrite  
 
 ## Nginx高级模块
 
 *  secure_link_module模块
 
-   一、制定并允许检查请求的链接的真实性以及保护资源免遭受未经授权的访问
-   二、限制链接生效周期
+   一、制定并允许检查请求的链接的真实性以及保护资源免遭受未经授权的访问  
+   二、限制链接生效周期  
    
    ```py
    Syntax: secure_link expression;
@@ -86,4 +86,4 @@
    ```
 
    ![](https://nanganghuang.github.io/image/Snipaste_2019-03-29_18-00-01.png)
-   
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-03-29_18-02-01.png)
