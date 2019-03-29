@@ -320,7 +320,8 @@
 
    ```py
    upstream backend {
-       server backend1.example.com   weigth=5;
+       #ip_push; 
+       server backend1.example.com   weigth=5;#加权轮询
        server backend2.example.com:8080;
        server unix:/tmp/backend3;
  
@@ -348,4 +349,81 @@
    |least_conn|最小链接数，那个机器连接数就少分发|
    |hash关键数值|hash自定义的key|
    
+*  url_hash
 
+   ```py
+   Syntax: hash key [consistent];
+   Default: ---
+   Context:upstream
+   # this directive appeared in version 1.7.2
+   ```
+
+   ```py
+   upstream imooc {
+      hash $request_uri;
+      server 192.169.50.135:8001 down;
+      server 192.168.50.135:8002 backup;
+      server 192.168.50.135:8003 max_fails=1 fail_timeout=10s;
+   }
+   ```
+
+## 缓存服务
+
+*  代理缓存
+
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-03-29_14-54-58.png)
+
+*  proxy_cache配置语法
+
+   ```py
+   Syntax: proxy_cache_path path [levels=levels] [use_temp_path=on|off] 
+           keys_zone=name:size [inactive=time] [max_size=size] [manager_files=number]
+           [manager_sleep=time] [manager_threshold=time] [loader_files=number]
+           [loader_sleep=time] [loader_threshold=time] [purger=on|off] 
+           [purger_files=number] [purger_sleep=time] [purger_threshold=time];
+   Default: ---
+   Context: http
+   ```
+   
+   ```py
+   Syntax: proxy_cache zone | off
+   Default: proxy_cache off;
+   Context: http,server,location
+   ```
+
+*  配置语法 - 缓存过期周期
+
+   ```py
+   Syntax: proxy_cache_valid [code ...] time;
+   Default: ---
+   Context: http,server,location
+   ```
+
+*  配置语法 - 缓存的维度
+
+   ```
+   Syntax: proxy_cache_key string;
+   Default: proxy_cache_key $scheme$proxy_host$request_uri;
+   Context:http,server,location
+   ```
+   
+   ```py
+   #案例
+   upstream imooc {
+      hash $request_uri;
+      server 192.169.50.135:8001 down;
+      server 192.168.50.135:8002 backup;
+      server 192.168.50.135:8003 max_fails=1 fail_timeout=10s;
+   }
+
+   proxy_cache_path /opt/app/cache levels=1:2 keys_zone=imooc_cache:10m max_size=10g 
+                    inactive=60m use_tmp_path=off;
+   
+   location / {
+       proxy_cache imooc_cache;
+       proxy_pass http://imooc;
+       proxy_cache_valid 200 304 12h;
+       
+
+   }
+   
