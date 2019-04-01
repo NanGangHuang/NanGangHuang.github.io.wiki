@@ -122,3 +122,14 @@
    echo "http://${servername}${download_file}?md5=${res}&expires=${time_num}"
 
    ```
+
+*  geoip_module模块
+
+   基于ip地址匹配MaxMind GeoIP二进制文件，读取IP所在地域信息。
+   
+   安装:`yum install nginx-module-geoip`
+
+   `http-geoip_module`使用场景
+   
+    + 区别国内外做HTTP访问规则   
+    + 区别国内城市地域做HTTP访问规则  
