@@ -63,3 +63,62 @@
 *  数据结构和内部编码
 
 *  单线程架构
+
+*  string
+
+   ```py
+   get key
+   #获取key对应的value
+   
+   set key value
+   #设置key-value
+   
+   del key
+   #删除key-value
+   ```
+
+   ```py
+   incr key
+   #key自增1，如果key不存在，自增后get(key)=1
+
+   decr key
+   #key自减1，如果key不存在，自减后get(key)=-1
+   
+   incrby key k 
+   #key自增k,如果key不存在，自增后get(key)=k
+
+   decr key k
+   #key自减k,如果key不存在，自减后get(key)=-k
+   ```
+
+   
+   ```py
+   set key value
+   #不管key是否存在，都设置
+   
+   setnx key value
+   #key不存在，才设置
+   
+   set key value xx
+   #key存在，才设置
+   ```
+
+   ```py
+   mget key1 key2 key3 ...
+   #批量获取key,原子操作
+
+   mset key1 value1 key2 value2 key3 value3
+   #批量设置key-value   
+   ```
+
+   ```py
+   getset key newvalue
+   #set key newvalue并返回旧的value
+   
+   append key value
+   #将value追加到旧的value
+
+   strlrn key
+   #返回字符串的长度（注意中文）
+   ```
+
