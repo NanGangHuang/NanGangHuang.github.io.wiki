@@ -54,10 +54,10 @@
 
 ## Redis常用配置
 
-   `daemonize`  --->  是否是守护进程（no|yes）  
-   `port`       --->  Redis对为端口号
-   `logfile`    --->  Redis系统日志
-   `dir`        --->  Redis工作目录
+   `daemonize`  --->  是否是守护进程（no|yes）    
+   `port`       --->  Redis对为端口号  
+   `logfile`    --->  Redis系统日志  
+   `dir`        --->  Redis工作目录  
 
 
    
