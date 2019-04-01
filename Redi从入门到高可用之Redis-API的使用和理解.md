@@ -26,9 +26,20 @@
    exists key
    #检查key是否存在
    ```
+
    + del key [key ...]
    
+   ```py
+   del key 
+   #删除指定key-value
+   ```
+
    + expire key seconds
+
+   ```py
+   expire key seconds
+   #key在seconds秒后过期
+   ```   
 
    + type key 
 
