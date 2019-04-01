@@ -133,3 +133,18 @@
    
     + 区别国内外做HTTP访问规则   
     + 区别国内城市地域做HTTP访问规则  
+
+*  HTTPS服务
+
+  + 对称加密
+
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-04-01_16-00-32.png)
+
+   + 非对称加密
+
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-04-01_16-03-59.png)
+
+   + HTTPS加密原理
+
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-04-01_16-04-53.png)
+   
