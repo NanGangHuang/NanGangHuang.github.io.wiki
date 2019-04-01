@@ -122,3 +122,23 @@
    #返回字符串的长度（注意中文）
    ```
 
+   ```py
+   incrbyfloat key 3.5
+   #增加key对应的值3.5
+   
+   getrange key start end
+   #获取字符串指定下标所有值
+
+   setrange key index value
+   #设置指定下标所有对应的值
+   ```
+   字符串总结
+   |命令|含义|复杂度|
+   |------|------|------|
+   |set key value|设置key-value|o(1)|
+   |get key|获取key-value|o(1)|
+   |del key|删除key-value|o(1)|
+   |setnx setxx|根据key是否存在设置key-value|o(1)|
+   |Incx decr|计数|o(1)|
+   |mget mset|批量操作key-value|o(n)|
+
