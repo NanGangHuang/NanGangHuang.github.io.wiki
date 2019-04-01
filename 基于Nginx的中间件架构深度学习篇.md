@@ -87,3 +87,38 @@
 
    ![](https://nanganghuang.github.io/image/Snipaste_2019-03-29_18-00-01.png)
    ![](https://nanganghuang.github.io/image/Snipaste_2019-03-29_18-02-01.png)
+
+   ```py
+   root   /opt/app/code;
+
+    location / {
+        secure_link $arg_md5,$arg_expires; #上图中参数md5与参数expires
+        secure_link_md5 "$secure_link_expires$uri imooc";#imooc为加密串，‘盐’
+
+        if ($secure_link = "" ){
+            return 403;
+        }
+
+        if ($secure_link = "0" ){
+            return 410;
+        }
+    }
+
+   ```
+
+   ```sh
+   #生成访问链接的脚本 
+   #!/bin/sh
+   #
+   #Auth:jeson@imooc.com
+   servername="192.168.50.135"
+   download_file="/download/wei.jpg"
+   time_num=$(date -d "2019-04-02 00:00:00" +%s)
+   secret_num="imooc"
+
+   res=$(echo -n "${time_num}${download_file}${secret_num}"|openssl md5 -binary |
+      openssl base64 | tr +/ -_ | tr -d = )
+
+   echo "http://${servername}${download_file}?md5=${res}&expires=${time_num}"
+
+   ```
