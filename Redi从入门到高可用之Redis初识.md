@@ -38,8 +38,26 @@
 
 *  动态参数启动Redis
    
-   `redis-server --port 6380`
+   `redis-server --port 6380` redis默认端口为6379
 
 *  配置启动Redis
 
    `redis-server configPath`
+
+*  生产环境选着配置启动
+
+*  单机多实例配置文件可以用端口区分开
+
+## Redis客户端连接
+
+*  `redis-cli -h 10.10.79.150 -p 6384`
+
+## Redis常用配置
+
+   `daemonize`  --->  是否是守护进程（no|yes）  
+   `port`       --->  Redis对为端口号
+   `logfile`    --->  Redis系统日志
+   `dir`        --->  Redis工作目录
+
+
+   
