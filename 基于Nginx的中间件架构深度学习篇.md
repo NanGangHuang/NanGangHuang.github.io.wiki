@@ -136,7 +136,7 @@
 
 *  HTTPS服务
 
-  + 对称加密
+   + 对称加密
 
    ![](https://nanganghuang.github.io/image/Snipaste_2019-04-01_16-00-32.png)
 
@@ -151,4 +151,69 @@
    + 中间人伪造客户端和服务端
 
    ![](https://nanganghuang.github.io/image/Snipaste_2019-04-01_16-10-15.png)
+
+*  生成秘钥和CA证书
+
+   ```py
+   在linux终端下输入一下命令确保openssl
+   #openssl version 
+
+   #nginx -V
+   --with-http_ssl_module
+   ```
+   
+   步骤一、生成key秘钥  `openssl genrsa -idea -out jeson.key 1024`    
+   步骤二、生成证书签名请求文件(csr文件)  `openssl req -new -key jeson.key -out jeson.csr`
+   步骤三、生成证书签名文件（CA文件） `openssl x509 -req -days 3650 -in jeson.csr -signkey jeson.key -out jeson.crt` 
+
+*  Nginx的HTTPS语法配置
+
+   ```py
+   Syntax: ssl on | off ;
+   Default: ssl off;
+   Context:http,server
+   ```
+
+   ```py
+   Syntax: ssl_certificate file;
+   Default: ---
+   Context:http,server
+   ```
+
+   ```py
+   Syntax: ssl_certificate_key file;
+   Default:---
+   Context:http,server
+   ```
+
+   ```py
+   #配置文件中
+    listen       443;#443为https默认端口
+    server_name  192.168.50.135;
+
+    ssl on;
+    ssl_certificate /etc/nginx/ssl_key/jeson.crt;
+    ssl_certificate_key /etc/nginx/ssl_key/jeson.key;
+
+    #charset koi8-r;
+    #access_log  /var/log/nginx/host.access.log  main;
+
+    root   /opt/app/code;
+
+    location / {
+        index index.html index.htm;
+    }
+   ```
+
+   重启nginx服务
+   `nginx -s stop -c /etc/nginx/nginx.conf` 停止  
+   `nginx -c /etc/nginx/nginx.conf` 启动  
+   `netstat -luntp | grep 443` 查看443端口是否启动  
+
+*  配置苹果要求的证书
+
+   a、服务器所有的链接使用TLS1.2以上版本（OpenSSL 1.0.2）  
+   b、HTTPS证书必须使用SHA256以上哈希算法签名  
+   c、HTTPS证书必须使用RSA 2048位或ECC 256位以上公钥算法  
+   d、使用前向加密技术  
    
