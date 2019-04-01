@@ -39,9 +39,26 @@
    ```py
    expire key seconds
    #key在seconds秒后过期
+
+   ttl key
+   #查看key剩余的过期时间
    ```   
 
    + type key 
+   ```py
+   type key
+   #返回key的类型
+   #string,hash,list,set,zset
+   ```
+
+   |命令|时间复杂度|
+   |------|------|
+   |keys|O(n)|
+   |dbsize|O(1)|
+   |del|O(1)|
+   |exists|O(1)|
+   |expire|O(1)|
+   |type|O(1)|
 
 *  数据结构和内部编码
 
