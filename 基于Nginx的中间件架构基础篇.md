@@ -29,6 +29,10 @@
 
    > sudo systemctl start nginx.service
 
+*  强制停止nginx
+
+   > pkill -9 nginx
+
 *  验证nginx是否启动成功
   
    > 在浏览器输入本机IP地址，出现nginx默认页面
