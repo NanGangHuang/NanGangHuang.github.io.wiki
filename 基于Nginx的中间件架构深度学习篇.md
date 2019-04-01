@@ -215,5 +215,16 @@
    a、服务器所有的链接使用TLS1.2以上版本（OpenSSL 1.0.2）  
    b、HTTPS证书必须使用SHA256以上哈希算法签名  
    c、HTTPS证书必须使用RSA 2048位或ECC 256位以上公钥算法  
-   d、使用前向加密技术  
+   d、使用前向加密技术 
+ 
+*  HTTPS服务优化
+
+   方法一、激活keepalive长连接  
+   方法二、设置ssl session缓存  
    
+   ```py
+   #server下
+   keepalive_timeout 100;
+   ssl_session_cache shared:SSL:10m;
+   ssl_session_timeout 10m;
+   ```
