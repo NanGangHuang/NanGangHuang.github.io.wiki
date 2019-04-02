@@ -292,3 +292,10 @@
      #字符串的拼接操作符 ".."
      #io库的分别从stdin和stdout读写的read和write函数
      ```
+
+*  Nginx+Lua环境
+
+   [Nginx编译安装Lua模块](https://www.imooc.com/article/19597)
+
+
+
