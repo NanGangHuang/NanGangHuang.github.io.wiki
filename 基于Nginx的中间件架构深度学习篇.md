@@ -236,3 +236,59 @@
    Nginx与Lua的优势：  
    充分结合Nginx的并发处理epoll优势和lua轻量实现简单的功能切换高并发的场景
 
+*  Lua的基础语法
+
+   + 安装
+
+     `yum insatll lua`
+
+   + 运行
+
+     ```py
+     [root@localhost ~]# lua
+     Lua 5.1.4  Copyright (C) 1994-2008 Lua.org, PUC-Rio
+     > print("hello,wrold")
+     hello,wrold
+
+     [root@localhost work]# vim test.lua
+     [root@localhost work]# chmod a+rx ./test.lua 
+     [root@localhost work]# ./test.lua 
+     i'm Jeson
+     ```
+
+   + 注释
+
+     —— 行注释
+
+     --[[
+         块注释
+     --]]
+
+   + while循环语句
+
+     ```py
+     sum = 0
+     num = 1
+     while num <= 100 do
+       sum = sum + num
+       num = num + 1
+     end
+     print("sum=",sum)
+     #Lua没有++或是+=这样的操作
+     ```
+
+   + if-else判断语句
+
+     ```py
+     if age == 40 and sex == "Male" then
+       print("大于40男人")
+     elseif age > 60 and sex ~= "Female" then
+       print("非女人而且大于60")
+     else
+       local age = io.read()
+       print("Your age is"..age)
+     end
+     #"~=" 是不等于
+     #字符串的拼接操作符 ".."
+     #io库的分别从stdin和stdout读写的read和write函数
+     ```
