@@ -14,6 +14,14 @@
 
 *  try_files使用
 
+   按顺序检查文件是否存在
+
+   ```py
+   location / {
+      try_files $uri $uri/ /index.php;
+   }
+   ```
+
 *  Nginx的alias和root区别
 
 *  用什么方法传递用户的真实IP
