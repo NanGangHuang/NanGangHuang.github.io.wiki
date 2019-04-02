@@ -297,5 +297,12 @@
 
    [Nginx编译安装Lua模块](https://www.imooc.com/article/19597)
 
+*  Nginx调用lua模块指令
 
+   Nginx的可插拔模块加载执行，共11个阶段处理
+   
+   |set_by_lua<br>set_by_lua_file|设置nginx变量，可实现复杂的赋值逻辑|
+   |------|------|
+   |access_by_lua<br>access_by_lua_file|请求访问阶段处理，用于访问控制|
+   |content_by_lua<br>content_by_lua_file|内容处理器，接受请求处理并输出响应|
 
