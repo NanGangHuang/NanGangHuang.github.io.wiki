@@ -306,3 +306,16 @@
    |access_by_lua<br>access_by_lua_file|请求访问阶段处理，用于访问控制|
    |content_by_lua<br>content_by_lua_file|内容处理器，接受请求处理并输出响应|
 
+*  实战场景 - 灰度发布
+
+   按照一定的关系区别，分部分的代码进行上线，使代码的发布能平滑过渡上线。
+   
+   + 用户的信息cookie等信息区别
+   
+   + 根据用户的ip地址
+
+   [](https://nanganghuang.github.io/image/Snipaste_2019-04-02_14-56-06.png)
+
+   
+
+   
