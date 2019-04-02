@@ -228,3 +228,11 @@
    ssl_session_cache shared:SSL:10m;
    ssl_session_timeout 10m;
    ```
+
+## Nginx与Lua开发
+
+   > Lua：是一个简洁，轻量，可扩展的脚本语言
+
+   Nginx与Lua的优势：  
+   充分结合Nginx的并发处理epoll优势和lua轻量实现简单的功能切换高并发的场景
+
