@@ -44,6 +44,30 @@
    #本地文件存储位置：/local_path/image/cat.png
    ```
 
+*  用什么方法传递用户的真实IP
+
+   ![](https://nanganghuang.github.io/image/Snipaste_2019-04-03_10-35-38.png)
+
+*  Nginx常见错误码
+   
+   Nginx: 413 Request Entity Too Large
+
+   1、用户上传文件限制 client_max_body_size
+
+   502 bad gatway
+
+   2、后端服务无响应
+
+   504 Gateway Time-out
+
+   3、后端服务执行超时
+
+   403 ： 访问被拒绝
+
+   404 ： 文件没找到
+
+   400 ： 请求参数错误
+
    
 
-*  用什么方法传递用户的真实IP
+   
