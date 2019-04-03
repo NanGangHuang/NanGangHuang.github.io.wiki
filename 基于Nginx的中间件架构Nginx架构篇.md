@@ -86,7 +86,33 @@
      -k 是否开启长连接
 
 *  系统与Nginx性能优化
-
    
-
+   网络、系统、服务  程序、数据库，底层服务
    
+   + 文件句柄
+
+     linux\Unix 一切皆文件，文件句柄就是一个索引
+
+   + 设置方式 
+
+     系统全局性修改、用户局部性修改、进程局部性修改
+
+   + CPU的亲和
+
+     把进程通常不会在处理器之间频繁迁移进程迁移的频率小，减少性能损耗。
+
+     ```py
+     #查看cpu数
+     cat /proc/cpuinfo | grep "physical id"|sort|uniq|wc -l
+     #查看cpu核心数
+     cat /proc/cpuinfo | grep "cpu cores" | uniq
+
+     #nginx.conf配置文件下配置
+     worker_processes 16; # 16为总的cpu核心数
+     worker_cpu_affinity 0000000000000001 000000000000010 ...... 1000000000000000;
+     #worker_cpu_affinity 101010101010101 010101010101010
+     #worker_cpu_affinity auto
+     ```
+## 基于Nginx架构的安全篇
+     
+    
