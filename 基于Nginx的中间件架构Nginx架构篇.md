@@ -133,6 +133,27 @@
 
    方法二、`access_module` - 对后台提供IP防控
 
+   方法三、预警机制
+
+   + 文件上传漏洞
+ 
+   > http://www.imooc.com/upload/1.jpg/1.php
+   
+   Nginx将1.jpg作为php代码执行
+
+   ```py
+   location ^~ /upload{
+       root /opt/app/images;
+       if($request_filename ~* (.*)\.php{
+           return 403;
+       }
+   }
+   ```
+
+   SQL注入 - 利用未过滤/未审核用户输入的攻击方法，让应用运行本不应该运行的SQL代码
+   
+   
+   
 
 *  Nginx防攻击策略
 
