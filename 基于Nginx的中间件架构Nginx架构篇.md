@@ -24,4 +24,26 @@
 
 *  Nginx的alias和root区别
 
+   ```py
+   #root
+   location /request_path/image/ {
+       root /local_path/image/;
+   }
+
+   #浏览器访问地址：http://www.imooc.com/request_path/image/cat.png
+   #本地文件存储位置：/local_path/image/request_path/image/cat.png
+   ```
+
+   ```py
+   #alials
+   location /request_path/image/ {
+       root /local_path/image/;
+   }
+
+   #浏览器访问地址：http://www.imooc.com/request_path/image/cat.png
+   #本地文件存储位置：/local_path/image/cat.png
+   ```
+
+   
+
 *  用什么方法传递用户的真实IP
