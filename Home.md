@@ -11,7 +11,7 @@
 
 ## Redis
 *  [Redis从入门到高可用之Redis初识](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Redis从入门到高可用之Redis初识)  
-*  [Redis从入门到高可用之Redis API的使用和理解](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Redis从入门到高可用之Redis API的使用和理解)
+*  [Redis从入门到高可用之Redis-API的使用和理解](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Redis从入门到高可用之Redis-API的使用和理解)
 
 ## Linux 
 *  [ssh连接两台电脑](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/ssh连接两台电脑)
