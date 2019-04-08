@@ -5,7 +5,13 @@
 
 ## Nginx
 *  [基于Nginx的中间件架构基础篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构基础篇)
-*  [基于Nginx的中间件架构场景实践篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构场景实践篇)  
+*  [基于Nginx的中间件架构场景实践篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构场景实践篇)
+*  [基于Nginx的中间件架构深度学习篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构深度学习篇)
+*  [基于Nginx的中间件架构Nginx架构篇](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/基于Nginx的中间件架构Nginx架构篇)
+
+## Redis
+*  [Redis从入门到高可用之Redis初识](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Redis从入门到高可用之Redis初识)  
+*  [Redis从入门到高可用之Redis API的使用和理解](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Redis从入门到高可用之Redis API的使用和理解)
 
 ## Linux 
 *  [ssh连接两台电脑](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/ssh连接两台电脑)
@@ -23,6 +29,13 @@
 
 ## 编程规约
 *  [阿里巴巴编程规约](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/albaba编程规约)
+
+## java基础
+*  [Java基础之查漏补缺](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Java基础之查漏补缺)
+
+## Python爬虫
+*  [Python网络爬虫与信息提取-网络爬虫之规则](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Python网络爬虫与信息提取-网络爬虫之规则)
+*  [Python网络爬虫与信息提取-网络爬虫之提取](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Python网络爬虫与信息提取-网络爬虫之提取)
 
 ## 心理学
 *  [沟通交流中的常见的心理与行为问题解析](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/沟通交流中的常见的心理与行为问题解析)
