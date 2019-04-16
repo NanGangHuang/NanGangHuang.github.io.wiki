@@ -143,3 +143,36 @@
    |Incx decr|计数|o(1)|
    |mget mset|批量操作key-value|o(n)|
 
+## hash
+
+*  哈希健值结构
+    ![]()
+
+   field不能相同，value可以相同
+
+   ```py
+   hget key field
+   #获取hash key对应的field的value
+
+   hset key field value 
+   #设置hash key对应field的value
+
+   hdel key field
+   #删除hash key对应field的value
+   ```
+
+   ```py
+   hexists key field
+   #判断hash key是否有field
+
+   hlen key
+   #获取hash key field的数量
+   ```
+
+   ```py
+   hmget key field1 field2...fieldN
+   #批量获取hash key的一批field对应的值
+
+   hmset key field1 value1 field2 value2.. fieldN valueN
+   #批量设置hash key的一批field value
+   ```
