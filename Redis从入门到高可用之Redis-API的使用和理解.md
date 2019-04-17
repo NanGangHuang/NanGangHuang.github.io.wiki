@@ -263,3 +263,52 @@
    LPUSH + RPOP = Queue
    LPUSH + LTRIM = Capped Collection
    LPUSH + BRPOP = Message Queue
+
+## 集合
+
+*  集合结构
+
+   ![]()
+
+*  特点
+
+   > 无序  
+   > 无重复  
+   > 集合间操作  
+
+*  集合内API
+
+   ```py
+   sadd key element 
+   #向集合key添加element（如果element已经存在，添加失败）
+
+   srem key element
+   #将集合key中的element移除掉
+   ```
+
+   ```py
+   scard user:1:follow = 4 #计算集合大小
+   sismember user:1:follow it = 1 (存在) #判断it是否在集合中
+   srandmember user:1:follow count = his #从集合中随机挑count个元素
+   spop user:1:follow = sports #从集合中随机弹出一个元素
+   smembers user:1:follow = music his sports it #获取集合所有元素
+   ```
+
+   现有两个集合
+   user:1:follow = it music his sports
+   user:2:follow = it news ent sports
+   
+   ```py
+   sdiff user:1:follow user:2:follow = music his #差集
+   sinter user:1:follow user:2:follow = it sports #交集
+   sunion user:1:follow user:2:follow = it music his sports news ent #并集
+   sdiff|sinter|suion + store destkey ... #将差集、交集、并集结果保存在destkey中
+   ```
+
+   SADD = Tagging
+   SPOP/SRANDMEMBER = Random item
+   SADD + SINTER = Social Graph
+
+## 有序集合
+
+      
