@@ -176,3 +176,90 @@
    hmset key field1 value1 field2 value2.. fieldN valueN
    #批量设置hash key的一批field value
    ```
+
+   ```py
+   hgetall key
+   #返回hash key对应所有的field和value
+
+   hvals key
+   #返回hash key对应所有field的value
+
+   hkeys key
+   #返回hash key对应所有field
+   ```
+
+## 列表
+
+*  列表结构
+   ![]()
+   
+*  特点
+
+   > 有序  
+   > 可以重复  
+   > 左右两边插入弹出  
+
+*  重要API
+
+   增
+   ```py
+   rpush key value1 value2 ...valueN
+   #从列表右端插入值（1-N）个
+
+   lpush key value1 value2 ...valueN
+   #从列表左端插入值（1-N）个
+
+   linsert key before | after value newValue
+   #在list指定的值前后插入newValue
+   ```
+   
+   删
+   ```py
+   lpop key
+   #从列表左侧弹出一个item
+
+   rpop key
+   #从列表右侧弹出一个item
+
+   lrem key count value
+   #根据count值，从列表中删除所有value相等的项
+   （1）count>0,从左到右，删除最多count个value相等的项
+   （2）count<0,从右到左，删除最多Math.abs(count)个value相等的项
+   （3）count=0,删除所有value相等的项
+   
+
+   ltrim key start end
+   #按照索引范围修剪列表（删除）
+   ```
+
+   查
+   ```py
+   lrange key start end(包含end)
+   #获取列表指定索引范围所有item  
+   
+   lindex key index
+   #获取列表指定索引的item
+   lindex listkey -1 获取最后一个元素
+
+   llen key
+   #获取列表长度
+   ```
+
+   改
+   ```py 
+   lset key index newValue
+   #设置列表指定索引值为newValue
+   ```
+
+   ```py
+   blpop key timeout
+   #lpop阻塞版本，timeout是阻塞超时时间，timeout=0为永不阻塞
+
+   brpop key timeout
+   #brpop阻塞版本，timeout是阻塞超时时间，timeout=0为永不阻塞
+   ```
+
+   LRUSH + LPOP = Stack
+   LPUSH + RPOP = Queue
+   LPUSH + LTRIM = Capped Collection
+   LPUSH + BRPOP = Message Queue
