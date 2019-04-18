@@ -39,10 +39,10 @@
    ```py
    #依赖
    <dependency>
-      <groupId>org.springframework.boot</groupId>    
-      <artifactId>spring-boot-starter-jdbc</artifactId> 
-   </dependency>
-   ```
+      <groupId>org.springframework.boot</groupId>      
+      <artifactId>spring-boot-starter-jdbc</artifactId>   
+   </dependency> 
+   ```  
 
 *  JPA
    
