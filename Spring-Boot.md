@@ -17,3 +17,49 @@
 *  Servlet注册：Servlet注解、Spring Bean、RegistrationBean
 
 *  异步非阻塞：异步Servlet、非阻塞Servlet
+
+   ```py
+   #传统Servlet应用依赖
+   <dependency>    
+      <groupId>org.springframework.boot</groupId>    
+      <artifactId>spring-boot-starter-web</artifactId> 
+   </dependency>
+   ```
+
+## 数据相关
+
+*  关系型数据
+
+   + JDBC : 数据源、jdbcTemplate、自动装配  
+   + JPA : 实体映射关系、实体操作、自动装配
+   + 事务 ： Spring 事务抽象、JDBC事务处理、自动装配
+
+*  JDBC
+
+   ```py
+   #依赖
+   <dependency>
+      <groupId>org.springframework.boot</groupId>    
+      <artifactId>spring-boot-starter-jdbc</artifactId> 
+   </dependency>
+   ```
+
+*  JPA
+   
+   ```py
+   #依赖
+   <dependency>    
+      <groupId>org.springframework.boot</groupId>    
+      <artifactId>spring-boot-starter-data-jpa</artifactId> 
+   </dependency>
+   ```
+
+*  事务（Transaction）
+  
+   ```py
+   #依赖
+   <dependency>  
+      <groupId>org.springframework</groupId>  
+      <artifactId>spring-tx</artifactId> 
+   </dependency
+   ```
