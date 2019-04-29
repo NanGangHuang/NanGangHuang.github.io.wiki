@@ -16,6 +16,7 @@
 ## Linux 
 *  [ssh连接两台电脑](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/ssh连接两台电脑)
 *  [用户身份与用户权限](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/用户身份与用户权限)
+*  [Linux下配置java开发环境](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Linux下配置java开发环境)
 
 ## 计算机网络
 *  [图解HTTP](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/图解HTTP)
