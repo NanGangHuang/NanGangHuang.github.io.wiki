@@ -1,5 +1,5 @@
-[ 1.1AngularJS常见指令](#AngularJS常见指令)  
-[ 1.2AngularJS 表达式](#AngularJS 表达式)
+[ 1.1AngularJS常见指令](#AngularJS常见指令)      
+[ 1.2AngularJS表达式](#AngularJS表达式)  
 
 
 ## AngularJS常见指令
