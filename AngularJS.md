@@ -1,7 +1,3 @@
-[ 1.1AngularJS常见指令](#AngularJS常见指令)      
-[ 1.2AngularJS 表达式](#AngularJS 表达式)  
-
-
 ## AngularJS常见指令
 
 **ng-app**  指令定义一个 AngularJS 应用程序
