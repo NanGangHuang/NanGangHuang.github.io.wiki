@@ -1,4 +1,4 @@
-[tips](ttps://github.com/NanGangHuang/NanGangHuang.github.io/wiki/tips)
+[tips](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/tips)
 ## Spring Boot 
 *  [Spring-Boot整合web开发](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Spring-Boot整合web开发)
 *  [Spring Boot 视图层技术](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Spring-Boot-视图层技术)
