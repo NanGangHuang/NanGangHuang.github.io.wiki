@@ -1,3 +1,4 @@
+图片使用链接前缀：`https://nanganghuang.github.io/`
 [tips](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/tips)   
 [Working](https://github.com/NanGangHuang/NanGangHuang.github.io/wiki/Working)
 ## Spring Boot 
